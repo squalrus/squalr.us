@@ -120,7 +120,7 @@
           {{- end }}
         </div>
         <ul class="statlist" style="margin-top:8px">
-          <li><span>✉ email</span> <b><a href="mailto:chad.awesome@gmail.com">email me</a></b></li>
+          <li><span>✉ email</span> <b><a href="mailto:hello@squalr.us">email me</a></b></li>
           <li><span>💬 AIM</span> <b>Squalrus19</b></li>
         </ul>
       </div>
@@ -412,7 +412,7 @@
         <div class="foot-constr" aria-hidden="true">
           <span class="hat">⛏</span> ⚠ UNDER CONSTRUCTION ⚠ <span class="hat">⛏</span>
         </div>
-        <div>✉ <a href="mailto:chad.awesome@gmail.com">email me</a> &nbsp;·&nbsp; <span class="em">[ © {{ now.Format "2006" }} {{ .Site.Params.author }} · /dev/null ]</span></div>
+        <div>✉ <a href="mailto:hello@squalr.us">email me</a> &nbsp;·&nbsp; <span class="em">[ © {{ now.Format "2006" }} {{ .Site.Params.author }} · /dev/null ]</span></div>
         <div style="margin-top:6px">⟢ <a href="/changelog/">CHANGELOG</a> · <a href="/backlog/">BACKLOG</a> ⟢</div>
         <div class="updated">⟳ this page last updated {{ now.Format "01/02/2006" }} · Y2K compliant (probably)</div>
         {{- $version := "" }}{{ with findRE `\[\d+\.\d+\.\d+\]` (readFile "CHANGELOG.md") 1 }}{{ $version = replaceRE `[\[\]]` "" (index . 0) }}{{ end }}

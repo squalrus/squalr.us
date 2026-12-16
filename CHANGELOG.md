@@ -2,6 +2,12 @@
 
 User-visible changes to squalr.us, newest first. Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the site uses [semver](https://semver.org/) — see [BACKLOG.md](./BACKLOG.md#shipping-a-backlog-item) for how each backlog item gets versioned and migrated here.
 
+## [1.15.2] — 2026-12-16
+
+### Changed
+
+- **Contact email.** The "email me" links in the homepage Connect panel and in the footer of every page now go to `hello@squalr.us` instead of a personal inbox. (`themes/squalr/layouts/index.html`, `themes/squalr/layouts/_default/baseof.html`)
+
 ## [1.15.1] — 2026-11-10
 
 ### Fixed

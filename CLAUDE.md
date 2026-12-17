@@ -39,7 +39,6 @@ themes/squalr/
   assets/css/_banner.scss     # .banner-top, .banner-inner, construction badge
   assets/css/_nav.scss        # .navrow
   assets/css/_sidebar.scss    # panel, counter, statlist, badges, social icons
-  assets/css/_winamp.scss     # WinAmp now-playing widget
   assets/css/_homepage.scss   # .welcome, hr.candy, .sticker, .projgrid
   assets/css/_projects.scss   # .pcard, .shot, .termshot, CRT effect
   assets/css/_posts.scss      # .posts list, .newgif
@@ -56,7 +55,7 @@ themes/squalr/
   layouts/blog/              # list.html (/blog/), single.html (posts)
   layouts/_default/term.html # single taxonomy term page (/tags/x/, /tech/x/)
   assets/css/_responsive.scss # prefers-reduced-motion + max-width:760px
-  static/cybershack.js        # visitor counter, guestbook, sparkle cursor, now-playing (localStorage)
+  assets/js/cybershack.js     # visitor counter, guestbook, sparkle cursor, window controls (localStorage)
 assets/
   img/projects/    # project featured images (processed by Hugo → WebP srcset at build time)
 static/

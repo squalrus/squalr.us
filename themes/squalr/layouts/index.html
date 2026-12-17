@@ -1,7 +1,7 @@
 {{- /* ============================================================
      CYBER-SHACK — squalr.us 90s homepage (standalone, no baseof).
      Light GeoCities × Win95 × cyberpunk-silly. Real content from
-     Hugo; dynamic bits (counter, guestbook, sparkle, now-spinning)
+     Hugo; dynamic bits (counter, guestbook, sparkle)
      in /cybershack.js.
      ============================================================ */ -}}
 {{- $projects := where site.RegularPages "Section" "projects" -}}
@@ -17,8 +17,6 @@
   {{ hugo.Generator }}
   <meta name="description" content="{{ .Site.Params.description }}" />
   <link rel="shortcut icon" href="{{ .Site.Params.favicon | default "/favicon.ico" }}" />
-  <link rel="preconnect" href="https://lastfm.freetls.fastly.net" crossorigin>
-  <link rel="preconnect" href="https://ws.audioscrobbler.com">
   <link rel="preload" href="/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +31,7 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- ===== marquee ===== -->
-<div class="mqbar" aria-hidden="true"><span>★ WELCOME 2 {{ .Site.Title | upper }}'S CYBER-SHACK ★&nbsp;&nbsp; <b>NOW PLAYING:</b> <span id="mq-track">loading...</span>&nbsp;&nbsp; <i>YOU ARE VISITOR #00133742</i> &nbsp;&nbsp; <u>SIGN MY GUESTBOOK ↓</u> &nbsp;&nbsp; ☣ best viewed in Netscape Navigator ☣ &nbsp;&nbsp; ★ shipping since '21 ★ &nbsp;&nbsp;</span></div>
+<div class="mqbar" aria-hidden="true"><span>★ WELCOME 2 {{ .Site.Title | upper }}'S CYBER-SHACK ★&nbsp;&nbsp; <i>YOU ARE VISITOR #00133742</i> &nbsp;&nbsp; <u>SIGN MY GUESTBOOK ↓</u> &nbsp;&nbsp; ☣ best viewed in Netscape Navigator ☣ &nbsp;&nbsp; ★ shipping since '21 ★ &nbsp;&nbsp;</span></div>
 
 <div class="page">
 
@@ -67,46 +65,6 @@
         <div class="odo" id="odo" role="img" aria-label="Visitor count"></div>
         <div class="lbl" aria-hidden="true">U R VISITOR!</div>
         <div class="since">online since Apr 20, 2021</div>
-      </div>
-
-      <!-- now playing (WinAmp) -->
-      <div class="wa" role="region" aria-label="Now playing">
-        <div class="wa-title">
-          <a href="https://www.last.fm/user/squalrus" class="wa-name" target="_blank" rel="noopener noreferrer" aria-label="last.fm profile">♫ WinAmp</a>
-            {{ partial "win-btns.html" . }}
-        </div>
-        <div class="wa-body">
-          <div class="wa-lcd" aria-live="polite" aria-atomic="true">
-            <div class="wa-clip">
-              <span class="wa-scroll" id="np-song">Loading...</span>
-            </div>
-            <div class="wa-meta">
-              <span class="wa-state" id="np-label">▶ playing</span>
-              <span class="wa-loved" id="np-loved" aria-label="loved track">❤</span>
-              <span class="wa-who" id="np-artist">Loading...</span>
-            </div>
-          </div>
-          <div class="wa-spec" aria-hidden="true">
-            <span class="eq" id="np-eq">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </span>
-          </div>
-          <div class="wa-ctrl" aria-hidden="true">
-            <button class="wa-cb" tabindex="-1">⏮</button>
-            <button class="wa-cb wa-play-btn" tabindex="-1">▶</button>
-            <button class="wa-cb" tabindex="-1">⏸</button>
-            <button class="wa-cb" tabindex="-1">⏹</button>
-            <button class="wa-cb" tabindex="-1">⏭</button>
-            <div class="wa-vol"><div class="wa-vol-knob"></div></div>
-          </div>
-        </div>
-        <img id="np-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="300" height="300" alt="" hidden fetchpriority="high">
-        <ul class="wa-playlist" id="np-playlist" aria-label="Recent tracks"></ul>
-        <div class="wa-footer">
-          <span class="wa-footer-label">scrobbles</span>
-          <span id="lfm-scrobbles"></span>
-        </div>
       </div>
 
       <!-- social -->
@@ -143,17 +101,6 @@
           <a href="{{ .url | default "#" }}" class="badge88 {{ .class }}" tabindex="-1">{{ .top }}<br><b>{{ .bottom }}</b></a>
           {{- end }}{{ end }}
         </div>
-      </div>
-
-      <!-- Discogs collection panel — Columbia House branded -->
-      <div id="discogs-panel" class="panel">
-        <h2>COLUMBIA HOUSE</h2>
-        <p class="dc-tagline">★ Selection of the Month ★</p>
-        <ul id="discogs-list" class="dc-list" aria-label="This month's selections" aria-live="polite">
-          <li class="dc-loading">⋯ loading selections ⋯</li>
-        </ul>
-        <a class="dc-link" href="https://www.discogs.com/user/squalrus/collection" target="_blank" rel="noopener noreferrer">view all my selections ↗</a>
-        <p class="dc-fine-print">If not returned by the 15th, selection ships automatically.</p>
       </div>
 
       <!-- rotating retro ad slot — JS picks one at random -->

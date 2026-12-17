@@ -1,6 +1,6 @@
 /* ============================================================
    CYBER-SHACK dynamic bits — pure JS, static-host friendly.
-   visitor counter · guestbook · sparkle cursor · now-spinning
+   visitor counter · guestbook · sparkle cursor
    ============================================================ */
 (function () {
   'use strict';
@@ -42,118 +42,6 @@
         if (step > target + 6) { clearInterval(iv); d.textContent = ch; }
       }, 40 + i * 8);
     });
-  }
-
-  /* ---------- NOW SPINNING (Last.fm) ---------- */
-  var LFM_USER = 'squalrus';
-  var LFM_KEY  = 'eeb057078d22855ccfe801b9a69fba67';
-  var DISCOGS_USER = 'squalrus';
-  function initNowPlaying() {
-    var s     = document.getElementById('np-song'),
-        a     = document.getElementById('np-artist'),
-        art   = document.getElementById('np-art'),
-        eq    = document.getElementById('np-eq'),
-        lbl   = document.getElementById('np-label'),
-        mq    = document.getElementById('mq-track');
-    var hasWidget = !!(s && a);
-    if (!hasWidget && !mq) return;
-
-    function applyTrack(track) {
-      var isNow = !!(track['@attr'] && track['@attr'].nowplaying === 'true');
-      if (mq) mq.textContent = (isNow ? '▶ ' : '■ ') + track.name + ' — ' + track.artist['#text'];
-      if (!hasWidget) return;
-      s.style.opacity = 0; a.style.opacity = 0;
-      setTimeout(function () {
-        s.textContent = track.name;
-        a.textContent = track.artist['#text'];
-        var imgs = track.image || [];
-        var src = '';
-        for (var j = imgs.length - 1; j >= 0; j--) {
-          if (imgs[j]['#text']) { src = imgs[j]['#text']; break; }
-        }
-        if (art) {
-          if (src) { art.src = src; art.alt = track.album['#text'] || track.name; art.hidden = false; }
-          else { art.hidden = true; }
-        }
-        if (eq)  { if (isNow) eq.classList.remove('paused'); else eq.classList.add('paused'); }
-        if (lbl) {
-          lbl.textContent = isNow ? '▶ playing' : '■ last played';
-          lbl.className = 'wa-state' + (isNow ? '' : ' last-played');
-        }
-        s.style.transition = a.style.transition = 'opacity .3s';
-        s.style.opacity = 1; a.style.opacity = 1;
-        // Adaptive marquee: defer measurement to next frame — avoids forced reflow
-        var wrap = s.parentElement;
-        if (wrap) {
-          s.classList.remove('wa-scrolling');
-          s.style.removeProperty('--wa-pad');
-          s.style.removeProperty('--wa-shift');
-          wrap.style.removeProperty('--wa-dur');
-          requestAnimationFrame(function() {
-            var textW = s.scrollWidth;
-            var wrapW = wrap.clientWidth;
-            if (textW > wrapW && !reducedMotion) {
-              var gap = Math.max(60, wrapW >> 1); // half-container gap between loops
-              var shift = textW + gap;
-              s.style.setProperty('--wa-pad', gap + 'px');
-              s.style.setProperty('--wa-shift', '-' + shift + 'px');
-              // ~50px/s scroll speed; hold at start takes 20% of total, scroll takes 80%
-              // Set --wa-dur on wrap (not span) so ::before can access it for fade-in sync
-              wrap.style.setProperty('--wa-dur', Math.max(7, shift / 50 / 0.8).toFixed(1) + 's');
-              s.classList.add('wa-scrolling');
-            }
-          });
-        }
-      }, 200);
-    }
-
-    function applyPlaylist(tracks) {
-      var pl = document.getElementById('np-playlist');
-      if (!pl) return;
-      pl.innerHTML = '';
-      var num = 1;
-      tracks.forEach(function (track) {
-        var isNow = !!(track['@attr'] && track['@attr'].nowplaying === 'true');
-        var li = document.createElement('li');
-        if (isNow) li.className = 'wa-pl-now';
-        var idx = document.createElement('span');
-        idx.className = 'wa-pl-idx';
-        idx.textContent = isNow ? '▶' : (num++) + '.';
-        var label = document.createElement('span');
-        label.className = 'wa-pl-track';
-        label.textContent = track.name + ' — ' + track.artist['#text'];
-        li.appendChild(idx);
-        li.appendChild(label);
-        pl.appendChild(li);
-      });
-    }
-
-    function fetchLfm() {
-      fetch('https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=' + LFM_USER + '&api_key=' + LFM_KEY + '&limit=5&format=json')
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          var tracks = data.recenttracks && data.recenttracks.track;
-          if (!tracks) return;
-          var list = Array.isArray(tracks) ? tracks : [tracks];
-          if (list[0]) applyTrack(list[0]);
-          applyPlaylist(list);
-        })
-        .catch(function () {});
-    }
-
-    fetchLfm();
-    setInterval(fetchLfm, 30000);
-
-    var scrobbleEl = document.getElementById('lfm-scrobbles');
-    if (scrobbleEl) {
-      fetch('https://ws.audioscrobbler.com/2.0/?method=user.getinfo&user=' + LFM_USER + '&api_key=' + LFM_KEY + '&format=json')
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          var count = data.user && data.user.playcount;
-          if (count) scrobbleEl.textContent = Number(count).toLocaleString();
-        })
-        .catch(function () {});
-    }
   }
 
   /* ---------- GUESTBOOK (localStorage) ---------- */
@@ -222,13 +110,12 @@
     });
   }
 
-  /* ---------- WINDOW CONTROLS (Win95 + WinAmp) ---------- */
+  /* ---------- WINDOW CONTROLS (Win95) ---------- */
 
-  // Shared fixed taskbar — used by both window controls and WinAmp controls
+  // Shared fixed taskbar — minimized/closed windows dock here
   var _tbEl    = null;
   var _tbItems = {}; // key → { title, restoreFn }
   var _winReset = null; // set by initWindowControls — resets all .win states
-  var _waReset  = null; // set by initWinampControls — resets WinAmp state
 
   function _tbAdd(key, title, restoreFn) {
     _tbItems[key] = { title: title, restoreFn: restoreFn };
@@ -365,7 +252,6 @@
           track('start_menu_restore_all');
           sessionStorage.clear();
           if (_winReset) _winReset();
-          if (_waReset)  _waReset();
           closeStartMenu();
         });
         body.appendChild(shutBtn);
@@ -518,53 +404,6 @@
     });
   }
 
-  function initWinampControls() {
-    var wa = document.querySelector('.wa');
-    if (!wa) return;
-    var wbtns = wa.querySelectorAll('.tb-btn');
-    if (!wbtns.length) return;
-
-    var TITLE = '♫ WinAmp';
-    var SK    = 'wa:s:' + location.pathname; // shaded key
-    var CK    = 'wa:c:' + location.pathname; // closed key
-
-    var shaded = sessionStorage.getItem(SK) === '1';
-    var closed = sessionStorage.getItem(CK) === '1';
-
-    function setState(newShaded, newClosed) {
-      var prevShaded = shaded, prevClosed = closed;
-      shaded = newShaded;
-      closed = newClosed;
-      sessionStorage.setItem(SK, shaded ? '1' : '');
-      sessionStorage.setItem(CK, closed ? '1' : '');
-      wa.classList.toggle('wa-shaded', shaded);
-      wa.classList.toggle('wa-closed', closed);
-      if (closed) {
-        _tbAdd(CK, TITLE, function () { setState(false, false); });
-        if (!prevClosed) track('winamp_close');
-      } else {
-        _tbRemove(CK);
-        if (prevClosed) track('winamp_restore');
-        else if (newShaded !== prevShaded) track(newShaded ? 'winamp_shade' : 'winamp_unshade');
-      }
-    }
-
-    // minimize/maximize → toggle shade; close → close player
-    wbtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (btn.dataset.action === 'close') setState(false, true);
-        else                                setState(!shaded, false);
-      });
-    });
-
-    // Register global reset so the Start button can restore the player
-    _waReset = function () { setState(false, false); };
-
-    // Restore saved state on load
-    if (closed)      setState(false, true);
-    else if (shaded) setState(true,  false);
-  }
-
   /* ---------- GALLERY LIGHTBOX (keyboard nav) ---------- */
   function initGalleryLightbox() {
     var boxes = document.querySelectorAll('.gallery-lightbox');
@@ -662,67 +501,6 @@
     });
   }
 
-  /* ---------- DISCOGS COLLECTION PANEL ---------- */
-  function initDiscogs() {
-    var listEl = document.getElementById('discogs-list');
-    if (!listEl) return;
-
-    function fetchDiscogs() {
-      fetch('https://api.discogs.com/users/' + DISCOGS_USER + '/collection/folders/0/releases?sort=added&sort_order=desc&per_page=5')
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          var releases = data.releases;
-          if (!releases || !releases.length) return;
-          listEl.innerHTML = '';
-          releases.forEach(function (rel) {
-            var info = rel.basic_information;
-            var artist = (info.artists && info.artists[0])
-              ? info.artists[0].name.replace(/\s*\(\d+\)$/, '')
-              : 'Unknown';
-            var li = document.createElement('li');
-            li.className = 'dc-item';
-
-            var img = document.createElement('img');
-            img.className = 'dc-thumb' + (info.thumb ? '' : ' dc-thumb--blank');
-            img.alt = '';
-            img.width = 38;
-            img.height = 38;
-            img.src = info.thumb ||
-              'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-
-            var meta = document.createElement('div');
-            meta.className = 'dc-meta';
-
-            var artistEl = document.createElement('span');
-            artistEl.className = 'dc-artist';
-            artistEl.textContent = artist;
-
-            var titleEl = document.createElement('span');
-            titleEl.className = 'dc-title';
-            titleEl.textContent = info.title;
-
-            meta.appendChild(artistEl);
-            meta.appendChild(titleEl);
-
-            if (info.year) {
-              var yearEl = document.createElement('span');
-              yearEl.className = 'dc-year';
-              yearEl.textContent = info.year;
-              meta.appendChild(yearEl);
-            }
-
-            li.appendChild(img);
-            li.appendChild(meta);
-            listEl.appendChild(li);
-          });
-        })
-        .catch(function () {});
-    }
-
-    fetchDiscogs();
-    setInterval(fetchDiscogs, 600000); // poll every 10 min — collection updates are infrequent
-  }
-
   /* ---------- RETRO AD SLOT (random pick) ---------- */
   function initAdSlot() {
     var ads = document.querySelectorAll('.ad-banner');
@@ -774,13 +552,10 @@
 
   function boot() {
     initCounter();
-    initNowPlaying();
-    initDiscogs();
     initGuestbook();
     initAdSlot();
     initSparkles();
     initWindowControls();
-    initWinampControls();
     initGalleryLightbox();
     initCarousels();
   }

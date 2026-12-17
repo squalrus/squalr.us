@@ -2,6 +2,14 @@
 
 User-visible changes to squalr.us, newest first. Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the site uses [semver](https://semver.org/) — see [BACKLOG.md](./BACKLOG.md#shipping-a-backlog-item) for how each backlog item gets versioned and migrated here.
 
+## [1.16.0] — 2026-12-16
+
+### Removed
+
+- **WinAmp "Now Spinning" widget (Last.fm).** Last.fm now requires a paid Pro subscription on the account that owns the API key, so every call returned 403 and the player was stuck on "Loading...". Removed the player, the "NOW PLAYING" slot in the marquee on every page, the WinAmp window controls and their Start-menu restore hook, and the Last.fm preconnect hints. (`themes/squalr/layouts/index.html`, `themes/squalr/layouts/_default/baseof.html`, `themes/squalr/assets/js/cybershack.js`, `themes/squalr/assets/css/_winamp.scss`)
+- **Columbia House collection panel (Discogs).** Discogs now refuses all unauthenticated API requests (401), and the access token it would need can't safely ship in client-side JS. Removed the panel and its fetch code. The fake Columbia House *ad* stays. (`themes/squalr/layouts/index.html`, `themes/squalr/assets/js/cybershack.js`, `themes/squalr/assets/css/_discogs.scss`)
+- **Last.fm and Discogs CSP allowances.** Dropped `ws.audioscrobbler.com` and `api.discogs.com` from `connect-src`, and the Last.fm and Discogs image hosts from `img-src`. (`static/staticwebapp.config.json`)
+
 ## [1.15.2] — 2026-12-16
 
 ### Changed

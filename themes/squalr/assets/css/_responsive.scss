@@ -3,14 +3,9 @@
 // ============================================================
 
 @media (prefers-reduced-motion: reduce) {
-  // Marquee, rainbow, spectrum bars, scroll ticker, blink, CRT flicker
-  // (.wa-scroll.wa-scrolling listed explicitly — its 2-class specificity would
-  //  otherwise beat the single-class .wa-scroll rule above)
+  // Marquee, rainbow, blink, CRT flicker
   .mqbar > span,
   .rainbow,
-  .wa-spec .eq i,
-  .wa-scroll,
-  .wa-scroll.wa-scrolling,
   .blink,
   .shot::after,
   .project-hero-media::after,

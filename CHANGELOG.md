@@ -2,6 +2,12 @@
 
 User-visible changes to squalr.us, newest first. Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the site uses [semver](https://semver.org/) — see [BACKLOG.md](./BACKLOG.md#shipping-a-backlog-item) for how each backlog item gets versioned and migrated here.
 
+## [1.16.1] — 2026-12-27
+
+### Added
+
+- **VS Code workspace branding.** Opening the repo in VS Code gives the window the site's Win95 navy and yellow, plus a "Squalrus" window title, so it's easy to tell apart from other projects. (`.vscode/settings.json`)
+
 ## [1.16.0] — 2026-12-16
 
 ### Removed

@@ -1,12 +1,12 @@
 {
   "workbench.colorCustomizations": {
-    "titleBar.activeBackground": "#000080",
+    "titleBar.activeBackground": "#006e6e",
     "titleBar.activeForeground": "#ffffff",
-    "titleBar.inactiveBackground": "#00005c",
+    "titleBar.inactiveBackground": "#004d4d",
     "titleBar.inactiveForeground": "#c0c0c0",
-    "activityBar.background": "#00005c",
+    "activityBar.background": "#004d4d",
     "activityBar.foreground": "#ffcc00",
-    "statusBar.background": "#000080",
+    "statusBar.background": "#006e6e",
     "statusBar.foreground": "#ffffff"
   },
   "window.title": "🐿️ Squalrus — ${activeEditorShort}"

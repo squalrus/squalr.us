@@ -2,6 +2,21 @@
 
 User-visible changes to squalr.us, newest first. Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the site uses [semver](https://semver.org/) — see [BACKLOG.md](./BACKLOG.md#shipping-a-backlog-item) for how each backlog item gets versioned and migrated here.
 
+## [1.16.2] — 2026-12-27
+
+### Added
+
+- **Two backlog items.** Restoring the WinAmp / Last.fm now-playing widget, and restoring the Discogs collection panel as Columbia Records. (`BACKLOG.md`)
+- **Runway plugin setting.** The repo now enables the Runway plugin for Claude Code. (`.claude/settings.json`)
+
+### Changed
+
+- **Backlog layout.** `/backlog/` now opens with a scored "Next up" list. Items are grouped by domain (Homepage widgets, Publishing, Community), and each has a permanent Ref. (`BACKLOG.md`, `CLAUDE.md`)
+
+### Fixed
+
+- **Outdated content queue.** Removed two posts that were merged into "Relaunching squalr.us in 2026" back in v1.6.0, and cleared the passed go-live date on the remaining draft. (`BACKLOG.md`)
+
 ## [1.16.1] — 2026-12-27
 
 ### Added

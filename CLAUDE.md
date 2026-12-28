@@ -162,7 +162,7 @@ Review the preview, then merge the PR yourself — merging to `main` triggers th
 This project runs on three living docs, all in the repo root:
 
 - **CLAUDE.md** (this file) — architecture, conventions, gotchas. The durable "how we build here" layer.
-- **[BACKLOG.md](./BACKLOG.md)** — candidate work, captured with context (Why / Notes / code pointers) at the moment it's deferred, and **maintained** as other work changes it. Grouped by type with rough effort/value. Not a copy of a tracker — it _is_ the tracker.
+- **[BACKLOG.md](./BACKLOG.md)** — candidate work, captured with context (Why / Notes / code pointers) at the moment it's deferred, and **maintained** as other work changes it. Grouped by domain and scored from effort/value, with a permanent Ref (`R1`, `R2`, …) per item. Not a copy of a tracker — it _is_ the tracker.
 - **[CHANGELOG.md](./CHANGELOG.md)** — the shipped trail, newest first, [Keep a Changelog](https://keepachangelog.com/) format, versioned with [semver](https://semver.org/).
 
 Both `BACKLOG.md` and `CHANGELOG.md` are rendered on the site (`/backlog/`, `/changelog/`) via `themes/squalr/layouts/_default/doc.html`, which `readFile`s the root markdown at build time. The thin content stubs (`content/backlog.md`, `content/changelog.md`) just point at the source file via a `sourceFile` frontmatter param.

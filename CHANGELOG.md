@@ -2,6 +2,12 @@
 
 User-visible changes to squalr.us, newest first. Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the site uses [semver](https://semver.org/) — see [BACKLOG.md](./BACKLOG.md#shipping-a-backlog-item) for how each backlog item gets versioned and migrated here.
 
+## [1.16.3] — 2026-12-27
+
+### Changed
+
+- **VS Code window color.** The workspace branding is now the site's teal instead of navy, so it's easier to tell apart from other dark blue project windows. (`.vscode/settings.json`)
+
 ## [1.16.2] — 2026-12-27
 
 ### Added

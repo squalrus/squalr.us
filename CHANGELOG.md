@@ -2,6 +2,12 @@
 
 User-visible changes to squalr.us, newest first. Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the site uses [semver](https://semver.org/) — see [BACKLOG.md](./BACKLOG.md#shipping-a-backlog-item) for how each backlog item gets versioned and migrated here.
 
+## [1.17.0] — 2026-12-30
+
+### Added
+
+- **Num Decode project page.** [numdeco.de](https://numdeco.de), a browser game about reading German-style numbers, now has a project page with screenshots of the start screen, a game, and a result. (`content/projects/numdeco.de.md`, `assets/img/projects/numdeco.de/`)
+
 ## [1.16.3] — 2026-12-27
 
 ### Changed
